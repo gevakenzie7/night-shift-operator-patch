@@ -39,6 +39,7 @@ def jpeg_size(data):
 def main():
     with open(SOURCE, "rb") as fh:
         data = fh.read()
+    assert len(data) > 200_000, "patch detail must stay above the 200 KB floor"
     assert len(data) <= MAX_BYTES, f"image {len(data)} bytes exceeds 1 MiB gate"
     width, height = jpeg_size(data)
     assert (width, height) == (EXPECTED, EXPECTED), f"image is {width}x{height}"
